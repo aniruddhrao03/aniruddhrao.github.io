@@ -189,12 +189,7 @@
     letter-spacing: -0.02em;
   }
 
-  .stat-key {
-    font-size: 12px;
-    color: var(--text-dim);
-    font-weight: 400;
-  }
-
+  .stat-key { font-size: 12px; color: var(--text-dim); font-weight: 400; }
   .stat-divider { height: 1px; background: var(--border); }
 
   /* SECTION */
@@ -252,38 +247,22 @@
     margin-bottom: 3px;
   }
 
-  .exp-location {
-    font-size: 11px;
-    color: var(--text-dim);
-    font-weight: 300;
-  }
+  .exp-location { font-size: 11px; color: var(--text-dim); font-weight: 300; }
 
   .exp-role {
     font-family: var(--display);
     font-size: 20px;
     font-weight: 700;
     color: var(--text);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     letter-spacing: -0.01em;
   }
 
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .exp-bullets li {
+  .exp-desc {
     font-size: 14px;
     color: var(--text-dim);
-    padding-left: 18px;
-    position: relative;
-    line-height: 1.65;
+    line-height: 1.75;
     font-weight: 300;
-  }
-  .exp-bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 10px;
-    width: 5px;
-    height: 1px;
-    background: var(--accent);
   }
 
   /* SKILLS */
@@ -326,10 +305,13 @@
     flex-shrink: 0;
   }
 
-  /* RESUME / CONTACT */
-  #resume { background: var(--surface); border-top: 1px solid var(--border); }
+  /* CONTACT */
+  #contact {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
 
-  .resume-inner {
+  .contact-inner {
     max-width: 1100px;
     margin: 0 auto;
     padding: 80px 64px;
@@ -339,7 +321,7 @@
     align-items: center;
   }
 
-  .resume-headline {
+  .contact-headline {
     font-family: var(--display);
     font-size: clamp(28px, 3.5vw, 44px);
     font-weight: 800;
@@ -348,21 +330,16 @@
     margin-bottom: 16px;
   }
 
-  .resume-sub {
-    font-size: 14px;
-    color: var(--text-dim);
-    line-height: 1.75;
-    font-weight: 300;
-  }
+  .contact-sub { font-size: 14px; color: var(--text-dim); line-height: 1.75; font-weight: 300; }
 
-  .resume-cta-block {
+  .contact-links {
     display: flex;
     flex-direction: column;
     gap: 2px;
     border: 1px solid var(--border);
   }
 
-  .resume-link {
+  .contact-link {
     background: var(--bg);
     padding: 20px 28px;
     display: flex;
@@ -371,21 +348,10 @@
     text-decoration: none;
     transition: background 0.2s;
   }
-  .resume-link:hover { background: var(--surface2); }
+  .contact-link:hover { background: var(--surface2); }
 
-  .resume-link-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-
-  .resume-link-val {
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-  }
+  .contact-link-label { font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.12em; }
+  .contact-link-val { font-size: 13px; color: var(--accent); font-weight: 600; }
 
   /* FOOTER */
   footer {
@@ -414,7 +380,7 @@
     .hero-inner { grid-template-columns: 1fr; gap: 48px; }
     .exp-item { grid-template-columns: 1fr; gap: 12px; }
     .skills-grid { grid-template-columns: 1fr; }
-    .resume-inner { grid-template-columns: 1fr; gap: 40px; padding-left: 24px; padding-right: 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; padding-left: 24px; padding-right: 24px; }
     footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
   }
 </style>
@@ -426,6 +392,7 @@
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
     <li><a class="nav-resume" href="resume.pdf" target="_blank">Resume ↗</a></li>
   </ul>
 </nav>
@@ -486,11 +453,7 @@
         </div>
         <div>
           <div class="exp-role">Manufacturing Engineering Intern — Cell Manufacturing</div>
-          <ul class="exp-bullets">
-            <li>Redesigned destructive validation test jig to eliminate setup-driven variability, reducing standard deviation by 78%</li>
-            <li>Identified an ultrasonic weld tool bottleneck and designed a new spindle assembly boosting throughput by 18 PPM</li>
-            <li>Built a proof-of-principle side vision retesting system recovering 83% of false fails, saving $665,000 annually</li>
-          </ul>
+          <p class="exp-desc">Redesigned a destructive validation test jig to eliminate setup-driven variability, reducing standard deviation by 78%. Identified an ultrasonic weld tool bottleneck and designed a new spindle assembly that boosted throughput by 18 PPM. Built a proof-of-principle side vision retesting system that recovered 83% of false fails, saving $665,000 annually.</p>
         </div>
       </div>
 
@@ -502,11 +465,7 @@
         </div>
         <div>
           <div class="exp-role">Process Engineering Intern — Cell Manufacturing</div>
-          <ul class="exp-bullets">
-            <li>Achieved annual savings of $180,000 by minimizing puck damage with actuator stem rod design in SolidWorks</li>
-            <li>Conducted in-depth analysis of dent depths and deformation patterns using a 3D optical profilometer</li>
-            <li>Led implementation of dual barcode reader assembly using custom fixtures for traceability at 350 PPM</li>
-          </ul>
+          <p class="exp-desc">Achieved $180,000 in annual savings by minimizing puck damage through an actuator stem rod redesign in SolidWorks. Conducted in-depth deformation analysis using a 3D optical profilometer and led implementation of a dual barcode reader assembly with custom fixtures for traceability at 350 PPM.</p>
         </div>
       </div>
 
@@ -518,11 +477,7 @@
         </div>
         <div>
           <div class="exp-role">Mechanical Engineering Intern</div>
-          <ul class="exp-bullets">
-            <li>Reduced acoustic interference within a testing tank by 11% by prototyping a hydrophone fixture in SolidWorks</li>
-            <li>Created precise foam cutouts for buoyancy testing purposes operating a CNC mill machine</li>
-            <li>Evaluated component compatibility through mineral oil testing and measured material hardness using a durometer</li>
-          </ul>
+          <p class="exp-desc">Reduced acoustic interference in an underwater testing tank by 11% through a prototyped hydrophone fixture designed in SolidWorks. Operated a CNC mill to produce foam cutouts for buoyancy testing and evaluated component compatibility through mineral oil immersion and durometer hardness testing.</p>
         </div>
       </div>
 
@@ -534,11 +489,7 @@
         </div>
         <div>
           <div class="exp-role">Software & Controls Engineering Intern</div>
-          <ul class="exp-bullets">
-            <li>Integrated precise control and automation within the multi-banknote sorting feature using Allen-Bradley PLC</li>
-            <li>Architected banknote sorting feature handling cash up to $30,000 daily with JavaScript, FastAPI, and MSSQL</li>
-            <li>Enhanced sorting time by 15%, significantly boosting operational efficiency and exceeding daily KPIs</li>
-          </ul>
+          <p class="exp-desc">Integrated control and automation for a multi-banknote sorting feature using Allen-Bradley PLC and architected the sorting system handling up to $30,000 daily using JavaScript, FastAPI, and MSSQL. Improved sorting time by 15%, exceeding all daily operational KPIs.</p>
         </div>
       </div>
 
@@ -550,11 +501,7 @@
         </div>
         <div>
           <div class="exp-role">Automation Test Engineering Intern</div>
-          <ul class="exp-bullets">
-            <li>Leveraged C# to optimize two test commands, improving data restore error handling and reducing hang time by 25%</li>
-            <li>Increased code coverage by leading an automation testing initiative for the Windows backup tool using Python</li>
-            <li>Implemented PyTest frameworks to streamline automated testing, reducing execution time by 40%</li>
-          </ul>
+          <p class="exp-desc">Used C# to optimize two test commands, improving data restore error handling and cutting hang time by 25%. Led an automation testing initiative for the Windows backup tool in Python and implemented PyTest frameworks that reduced overall test execution time by 40%.</p>
         </div>
       </div>
 
@@ -566,11 +513,7 @@
         </div>
         <div>
           <div class="exp-role">Systems Design Engineering Intern</div>
-          <ul class="exp-bullets">
-            <li>Led design of kiosk enclosure using SolidWorks, ensuring integration compliance with ISO 9001 standards</li>
-            <li>Applied DFM/DFA principles and GD&T to optimize laser-cut ID scanner enclosures, enhancing manufacturability</li>
-            <li>Implemented patient verification via ID scanner for kiosks with a 6-second response using XAML, C#, and .NET</li>
-          </ul>
+          <p class="exp-desc">Led the design of a kiosk enclosure in SolidWorks to ISO 9001 compliance standards. Applied DFM/DFA and GD&T principles to optimize laser-cut ID scanner enclosures and implemented patient verification via ID scanner with a 6-second response time using XAML, C#, and .NET.</p>
         </div>
       </div>
 
@@ -629,26 +572,24 @@
 </section>
 
 <!-- CONTACT -->
-<section id="resume">
-  <div class="resume-inner">
+<section id="contact">
+  <div class="contact-inner">
     <div>
-      <h2 class="resume-headline">Get in touch.</h2>
-      <p class="resume-sub">
-        Open to co-op and new grad roles in manufacturing engineering, process engineering, and mechanical design. Based in Waterloo — available to relocate.
-      </p>
+      <h2 class="contact-headline">Get in touch.</h2>
+      <p class="contact-sub">Open to co-op and new grad roles in manufacturing engineering, process engineering, and mechanical design. Based in Waterloo — available to relocate.</p>
     </div>
-    <div class="resume-cta-block">
-      <a class="resume-link" href="resume.pdf" target="_blank">
-        <span class="resume-link-label">Resume</span>
-        <span class="resume-link-val">Download PDF ↗</span>
+    <div class="contact-links">
+      <a class="contact-link" href="resume.pdf" target="_blank">
+        <span class="contact-link-label">Resume</span>
+        <span class="contact-link-val">Download PDF ↗</span>
       </a>
-      <a class="resume-link" href="mailto:a36rao@uwaterloo.ca">
-        <span class="resume-link-label">Email</span>
-        <span class="resume-link-val">a36rao@uwaterloo.ca →</span>
+      <a class="contact-link" href="mailto:a36rao@uwaterloo.ca">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">a36rao@uwaterloo.ca →</span>
       </a>
-      <a class="resume-link" href="https://www.linkedin.com/in/aniruddhrao03/" target="_blank">
-        <span class="resume-link-label">LinkedIn</span>
-        <span class="resume-link-val">aniruddhrao03 →</span>
+      <a class="contact-link" href="https://www.linkedin.com/in/aniruddhrao03/" target="_blank">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-val">aniruddhrao03 →</span>
       </a>
     </div>
   </div>
