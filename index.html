@@ -66,17 +66,6 @@
   }
   .nav-links a:hover { color: var(--text); }
 
-  .nav-resume {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 1px;
-    transition: opacity 0.2s;
-  }
-  .nav-resume:hover { opacity: 0.7; }
-
   section { position: relative; }
 
   /* HERO */
@@ -130,34 +119,8 @@
     color: var(--text-dim);
     line-height: 1.8;
     max-width: 500px;
-    margin-bottom: 40px;
     font-weight: 300;
   }
-
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  .btn-primary {
-    font-size: 13px;
-    font-weight: 600;
-    background: var(--text);
-    color: var(--bg);
-    padding: 13px 28px;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  .btn-primary:hover { background: var(--accent); }
-
-  .btn-secondary {
-    font-size: 13px;
-    font-weight: 500;
-    background: transparent;
-    color: var(--text-mid);
-    border: 1px solid var(--border);
-    padding: 13px 28px;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--text); color: var(--text); }
 
   /* STAT CARD */
   .hero-card {
@@ -287,29 +250,15 @@
     border-bottom: 1px solid var(--border);
   }
 
-  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-  .skill-list li {
+  .skill-block p {
     font-size: 13px;
     color: var(--text-mid);
-    display: flex;
-    align-items: center;
-    gap: 10px;
     font-weight: 400;
-  }
-  .skill-list li::before {
-    content: '';
-    width: 3px;
-    height: 3px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
+    line-height: 1.8;
   }
 
   /* CONTACT */
-  #contact {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
+  #contact { background: var(--surface); border-top: 1px solid var(--border); }
 
   .contact-inner {
     max-width: 1100px;
@@ -375,7 +324,6 @@
 
   @media (max-width: 900px) {
     nav { padding: 0 24px; }
-    .nav-links li:not(:last-child) { display: none; }
     #hero, .section-wrap { padding-left: 24px; padding-right: 24px; }
     .hero-inner { grid-template-columns: 1fr; gap: 48px; }
     .exp-item { grid-template-columns: 1fr; gap: 12px; }
@@ -393,7 +341,6 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a class="nav-resume" href="resume.pdf" target="_blank">Resume ↗</a></li>
   </ul>
 </nav>
 
@@ -404,13 +351,7 @@
       <p class="hero-eyebrow fade-in">Mech Eng · UWaterloo '27</p>
       <h1 class="hero-name fade-in">Aniruddh<br>Rao</h1>
       <p class="hero-title fade-in">Manufacturing & Process Engineer</p>
-      <p class="hero-desc fade-in">
-        Two-time Tesla intern focused on cell manufacturing. I work at the intersection of mechanical design, process engineering, and hardware validation — turning production problems into measurable results on the shop floor.
-      </p>
-      <div class="hero-actions fade-in">
-        <a class="btn-primary" href="#experience">View Experience ↓</a>
-        <a class="btn-secondary" href="resume.pdf" target="_blank">Download Resume</a>
-      </div>
+      <p class="hero-desc fade-in">Two-time Tesla intern focused on cell manufacturing. I work at the intersection of mechanical design, process engineering, and hardware validation — turning production problems into measurable results on the shop floor.</p>
     </div>
     <div class="hero-card fade-in">
       <div class="hero-card-label">By the numbers</div>
@@ -528,44 +469,19 @@
     <div class="skills-grid">
       <div class="skill-block">
         <div class="skill-block-title">CAD & Design</div>
-        <ul class="skill-list">
-          <li>SolidWorks</li>
-          <li>ANSYS Workbench (FEA)</li>
-          <li>GD&T / Tolerance Stack-up</li>
-          <li>DFM / DFA</li>
-          <li>Technical Drawing & Documentation</li>
-        </ul>
+        <p>SolidWorks, ANSYS Workbench (FEA), GD&T, Tolerance Stack-up, DFM, DFA, Technical Drawing</p>
       </div>
       <div class="skill-block">
         <div class="skill-block-title">Manufacturing & Process</div>
-        <ul class="skill-list">
-          <li>Cell Process Engineering</li>
-          <li>Statistical Process Control</li>
-          <li>FMEA / Root Cause Analysis</li>
-          <li>Six Sigma White Belt</li>
-          <li>CNC Machining</li>
-          <li>ISO 9001 / Quality Systems</li>
-        </ul>
+        <p>Cell Process Engineering, Statistical Process Control, FMEA, Root Cause Analysis, Six Sigma White Belt, CNC Machining, ISO 9001</p>
       </div>
       <div class="skill-block">
         <div class="skill-block-title">Hardware & Validation</div>
-        <ul class="skill-list">
-          <li>3D Optical Profilometry</li>
-          <li>Allen-Bradley PLC</li>
-          <li>Robotics & Automation</li>
-          <li>Jig & Fixture Design</li>
-          <li>Durometer / Material Testing</li>
-        </ul>
+        <p>3D Optical Profilometry, Allen-Bradley PLC, Robotics & Automation, Jig & Fixture Design, Durometer & Material Testing</p>
       </div>
       <div class="skill-block">
-        <div class="skill-block-title">Education & Certifications</div>
-        <ul class="skill-list">
-          <li>B.A.Sc Mechanical Engineering (in progress)</li>
-          <li>University of Waterloo — Co-op</li>
-          <li>Six Sigma White Belt</li>
-          <li>Lean Six Sigma White Belt</li>
-          <li>President's Scholarship of Distinction</li>
-        </ul>
+        <div class="skill-block-title">Education</div>
+        <p>B.A.Sc Mechanical Engineering (in progress), University of Waterloo Co-op, President's Scholarship of Distinction</p>
       </div>
     </div>
   </div>
@@ -579,10 +495,6 @@
       <p class="contact-sub">Open to co-op and new grad roles in manufacturing engineering, process engineering, and mechanical design. Based in Waterloo — available to relocate.</p>
     </div>
     <div class="contact-links">
-      <a class="contact-link" href="resume.pdf" target="_blank">
-        <span class="contact-link-label">Resume</span>
-        <span class="contact-link-val">Download PDF ↗</span>
-      </a>
       <a class="contact-link" href="mailto:a36rao@uwaterloo.ca">
         <span class="contact-link-label">Email</span>
         <span class="contact-link-val">a36rao@uwaterloo.ca →</span>
